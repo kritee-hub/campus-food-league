@@ -219,6 +219,7 @@
         state = League.fresh();
         save();
         render();
+        window.dispatchEvent(new Event("league-preview-reset"));
         showPage("home");
         toast("Demo reset.");
       }
@@ -227,6 +228,17 @@
       render();
     }
   });
+
+  window.LeaguePreviewBridge = {
+    hasSquad: () => Boolean(state.profile),
+    settle: orderId => {
+      refreshBeforeChange();
+      const points = League.settleOrder(state, orderId);
+      save();
+      render();
+      return points;
+    }
+  };
 
   window.addEventListener("storage", event => {
     if (event.key === key || event.key === null) {
