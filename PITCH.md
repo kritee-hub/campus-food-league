@@ -1,5 +1,9 @@
 # Campus Food League presentation guide
 
+## Food journey extension
+
+After joining a squad, open Food journey, choose League Captain and build a squad basket. Review and confirm the simulated order, then advance delivery twice. Show the 20 demo points on the league card and the completed captain mission. Explain that all menus, offers and delivery events are fictional.
+
 ## 60-second pitch
 
 Food is already a social occasion on campus. Campus Food League gives students a reason to organize it together. Students form squads of four to ten, take on food challenges and earn league points. A campus leaderboard celebrates squad progress, while a shared milestone brings everyone toward 100 participating students.
