@@ -1,0 +1,27 @@
+#foodPreview{display:grid;gap:16px}
+.preview-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 3px 12px #7b3b0a08}
+.preview-panel h2,.preview-panel h3{margin:0 0 5px}
+.preview-panel p{margin:5px 0 12px;color:var(--muted)}
+.preview-kicker{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;font-weight:850;color:#ad5515}
+.preview-tiers,.preview-restaurants{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.preview-tier{display:block;text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:16px;min-height:110px}
+.preview-tier.selected{border:2px solid #e67818;background:#fff3e7;padding:15px}
+.preview-tier b,.preview-tier small{display:block}
+.preview-tier small{font-weight:500;color:var(--muted);margin-top:5px}
+.preview-icon{font-size:25px}
+.preview-fields{display:flex;gap:12px;flex-wrap:wrap}
+.preview-fields .field{flex:1;min-width:125px}
+.preview-menu-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.preview-menu-row:last-child{border-bottom:0}
+.preview-menu-row select{border:1px solid var(--line);border-radius:10px;padding:10px;background:white}
+.preview-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.preview-cart{border:1px solid #f1c394;background:#fff8f0}
+.preview-timeline{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.preview-step{border-radius:20px;background:#f1f1f1;padding:7px 12px;font-size:12px;font-weight:750;color:#666}
+.preview-step.done{background:#dcf3e4;color:#16653d}
+.preview-panel button,.preview-panel select{min-height:44px}
+.preview-panel .notice{font-size:12px}
+.preview-cart-bar{position:fixed;z-index:6;bottom:14px;left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 28px));display:flex;justify-content:space-between;align-items:center;gap:12px;background:#29201c;color:#fff;padding:10px 14px;border-radius:15px;box-shadow:0 8px 24px #0003}
+#foodPreview:has(.preview-cart-bar){padding-bottom:70px}
+.preview-cart,.preview-tracker{scroll-margin-top:110px}
+@media(max-width:760px){.preview-tiers,.preview-restaurants{grid-template-columns:1fr}.preview-tier{min-height:0}.preview-panel{padding:15px}}
