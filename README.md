@@ -35,3 +35,9 @@ The proposed acquisition, repeat engagement, group ordering and word-of-mouth ef
 ## Presentation
 
 See [PITCH.md](PITCH.md) for a short pitch, live demo sequence and judge questions.
+
+## Food journey demo
+
+Open **Food journey** to select a Dorm Explorer, Regular Orderer or League Captain profile. Choose a sample hostel and floor, browse fictional menus, build a solo or squad basket, and review a simulated order. Advance the delivery timeline to settle 20 demo league points for a squad order.
+
+The food journey and its missions are browser-local simulations. No live Swiggy connection, payment, campus verification or real order occurs. See [DEMO-GUIDE.md](DEMO-GUIDE.md) for the walkthrough.
