@@ -20,6 +20,7 @@
     return {
       version: 1,
       profile: null,
+      orders: [],
       squads: seeds.map(([name, members, points, emoji], index) => ({
         id: index + 1, name, members, points, emoji,
         captain: "Demo captain " + (index + 1),
@@ -42,9 +43,10 @@
       ids.add(squad.id);
       names.add(squad.name.toLowerCase());
     }
+    if (state.orders !== undefined && (!Array.isArray(state.orders) || !state.orders.every(order => typeof order === "string"))) return false;
     return state.profile === null || Boolean(state.profile &&
       typeof state.profile.name === "string" && state.profile.name.trim() &&
-      ids.has(state.profile.squadId) && [0, 50].includes(state.profile.points));
+      ids.has(state.profile.squadId) && Number.isInteger(state.profile.points) && state.profile.points >= 0);
   }
 
   function cleanName(value, limit, label) {
@@ -84,10 +86,22 @@
     } else if (action === "complete" && squad.challenge === "joined") {
       squad.challenge = "completed";
       squad.points += 50;
-      state.profile.points = 50;
+      state.profile.points += 50;
     } else {
       throw new Error("This challenge action is already completed or unavailable.");
     }
+  }
+
+  function settleOrder(state, orderId) {
+    if (!state.profile) return 0;
+    const orders = state.orders || (state.orders = []);
+    if (orders.includes(orderId)) return 0;
+    const squad = state.squads.find(item => item.id === state.profile.squadId);
+    if (!squad) return 0;
+    orders.push(orderId);
+    squad.points += 20;
+    state.profile.points += 20;
+    return 20;
   }
 
   function totals(state) {
@@ -98,7 +112,7 @@
     };
   }
 
-  const api = { fresh, valid, create, join, challenge, totals };
+  const api = { fresh, valid, create, join, challenge, settleOrder, totals };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.League = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
